@@ -40,6 +40,7 @@ import WarningLean.Sections.Section12Rest
 import WarningLean.Sections.Section13
 import WarningLean.Sections.Section15
 import WarningLean.Tally
+import WarningLean.Coverage
 import WarningLean.Verdict
 
 /-!

@@ -5,6 +5,7 @@ import WarningLean.Terms.Section02
 import WarningLean.Terms.Section03
 import WarningLean.Terms.Section03Refunds
 import WarningLean.Terms.Section04
+import WarningLean.Terms.Section05
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse

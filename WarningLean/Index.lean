@@ -164,3 +164,21 @@ def sanctionsList : List Heading := [
   ⟨[13, 4, 6], "Relocation", 21⟩,
   ⟨[13, 4, 7], "Eviction", 21⟩
 ]
+
+structure Reference where
+  source : List Nat
+  target : Option (List Nat)
+  deriving DecidableEq, Repr
+
+def references : List Reference := [
+  ⟨[2, 1], some [2, 4]⟩,
+  ⟨[2, 1], some [6, 0]⟩,
+  ⟨[2, 6], some [1, 1]⟩,
+  ⟨[5, 5], some [10, 3]⟩,
+  ⟨[5, 5], some [10, 3]⟩,
+  ⟨[6, 5], some [6, 4]⟩,
+  ⟨[6, 5], some [6, 5]⟩,
+  ⟨[12, 8], some [12, 8]⟩,
+  ⟨[12, 14], none⟩,
+  ⟨[15, 6], some [15]⟩
+]

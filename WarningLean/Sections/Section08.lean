@@ -1,7 +1,7 @@
 import WarningLean.Incident
 
-/-- 8.1 Room, p. 10: "Students are not permitted to relocate shared community furniture into their
-  own unit or bedroom." -/
+/-- 8.1 Room, pp. 10-11: "Students are not permitted to relocate shared community furniture into
+  their own unit or bedroom." -/
 def movedCommunityFurniture (n : Night) : Prop := n.furnitureMoved = true
 
 /-- 8.4 Air-conditioning, p. 11: "Air-conditioning units are not permitted in residence." -/

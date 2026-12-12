@@ -84,7 +84,7 @@ def contentsInsuranceIsEncouraged : Bool := true
 
 def substituteAccommodationOnThirdPartyClosure : String := "attempted, no obligation"
 
-theorem the_contract_disclaims_property_loss_three_times_and_lists_14_emergencies :
+theorem the_contract_disclaims_property_loss_and_lists_14_emergencies :
     responsibleForAbandonedProperty = false ∧ universityLiableForPersonalProperty = false ∧
       liableForPropertyLoss = false ∧ listedEmergencies.length = 14 ∧
       "games" ∈ injuryCausesListed ∧ compensationForAnEmergency .pandemicOrEpidemic = 0 := by

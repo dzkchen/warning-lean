@@ -105,7 +105,7 @@ theorem one_move_out_deadline_falls_after_the_contract_ends (e : TermEnd) (t : T
   · show e.lastExamDay.serial * 24 + 24 < e.lastExamDay.serial * 24 + (24 + 10)
     omega
 
-theorem a_day_late_costs_2400_dollars : lateMoveOutFine 24 = dollars 2400 := by decide
+theorem a_day_late_could_cost_2400_dollars : lateMoveOutFine 24 = dollars 2400 := by decide
 
 def cleaningCharge (assessed : Money) : Money := max assessed (dollars 100)
 

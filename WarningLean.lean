@@ -9,6 +9,9 @@ import WarningLean.Terms.Section05
 import WarningLean.Terms.Section06
 import WarningLean.Terms.Section07
 import WarningLean.Terms.Section08
+import WarningLean.Terms.Section09
+import WarningLean.Terms.Section10
+import WarningLean.Terms.Section11
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse

@@ -27,6 +27,7 @@ import WarningLean.Sections.Section08
 import WarningLean.Sections.Section09
 import WarningLean.Sections.Section10
 import WarningLean.Sections.Section11
+import WarningLean.Sections.Section11Rest
 import WarningLean.Sections.Section12
 import WarningLean.Sections.Section13
 import WarningLean.Sections.Section15

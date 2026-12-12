@@ -1,5 +1,7 @@
 import WarningLean.Contract
 import WarningLean.Terms.Basic
+import WarningLean.Terms.Section01
+import WarningLean.Terms.Section02
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse

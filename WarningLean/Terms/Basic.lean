@@ -58,3 +58,11 @@ instance (a b : Moment) : Decidable (a ≤ b) := inferInstanceAs (Decidable (a.s
 instance (a b : Moment) : Decidable (a < b) := inferInstanceAs (Decidable (a.serial < b.serial))
 
 def hoursBetween (a b : Moment) : Nat := b.serial - a.serial
+
+def Date.at (d : Date) (hour : Nat) : Moment := ⟨d, hour⟩
+
+def Date.dayAfterAt (d : Date) (hour : Nat) : Moment := ⟨d, 24 + hour⟩
+
+def Date.close (d : Date) : Moment := ⟨d, 24⟩
+
+example : (Date.dayAfterAt ⟨2026, 12, 31⟩ 10).serial = (Date.at ⟨2027, 1, 1⟩ 10).serial := by decide

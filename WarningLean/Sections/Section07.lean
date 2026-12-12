@@ -16,8 +16,8 @@ def unreportedHazard (reported : Night → Prop) (n : Night) : Prop :=
   n.hazardSeen = true ∧ ¬ reported n
 
 theorem no_key_was_left_out (n : Night) (keys_kept_safe : n.keysLeftOut = false) :
-    ¬ leftKeysWhereTheyMayBeTaken n ∧ lockingTheDoorIsRequired = false := by
-  simp [leftKeysWhereTheyMayBeTaken, lockingTheDoorIsRequired, keys_kept_safe]
+    ¬ leftKeysWhereTheyMayBeTaken n := by
+  simp [leftKeysWhereTheyMayBeTaken, keys_kept_safe]
 
 theorem no_hazard_report_was_owed (n : Night) (reported : Night → Prop)
     (no_hazard_seen : n.hazardSeen = false) : ¬ unreportedHazard reported n := by
@@ -32,7 +32,7 @@ theorem nobody_added_a_lock (n : Night) (no_extra_locks : n.extraLocks = false) 
 
 example : ¬ lentAKey night ∧ ¬ addedALock night ∧ ¬ leftKeysWhereTheyMayBeTaken night ∧
     ∀ reported, ¬ unreportedHazard reported night :=
-  ⟨nobody_lent_a_key night rfl, nobody_added_a_lock night rfl, (no_key_was_left_out night rfl).1,
+  ⟨nobody_lent_a_key night rfl, nobody_added_a_lock night rfl, no_key_was_left_out night rfl,
     fun reported => no_hazard_report_was_owed night reported rfl⟩
 
 example : lentAKey { night with keysLent := true } ∧

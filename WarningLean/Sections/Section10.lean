@@ -34,8 +34,8 @@ theorem the_lounge_was_kept_sanitary_and_nothing_was_billed (n : Night)
   simp [leftASharedSpaceUnwelcoming, lounge_left_as_found, nothing_damaged]
 
 theorem every_pest_duty_was_kept (n : Night) (broken : PestDuty → Night → Prop)
-    (no_pest_duty_broken : ∀ d, ¬ broken d n) : ¬ brokeAPestDuty broken n :=
-  fun ⟨d, h⟩ => no_pest_duty_broken d h
+    (none_broken : ∀ d, ¬ broken d n) : ¬ brokeAPestDuty broken n :=
+  fun ⟨d, h⟩ => none_broken d h
 
 example : ¬ leftACommonAreaMessy night ∧ ¬ broughtBedbugsToTheLounge night :=
   ⟨the_lounge_was_left_as_found night rfl, nobody_brought_bedbugs_to_the_lounge night rfl⟩

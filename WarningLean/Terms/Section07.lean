@@ -21,7 +21,7 @@ theorem a_lost_key_and_an_unreturned_key_cost_the_same :
     lostKeyFee 8 = unreturnedKeyFee false ∧ lostKeyFee spareKeyDays = 0 ∧
       roommateNewKeyFee = 0 := by decide
 
-theorem five_charges_in_the_contract_are_100_dollars :
+theorem the_move_out_and_key_charges_are_each_100_dollars :
     [lateMoveOutFine 1, cleaningCharge 0, latePackingCharge 0, lostKeyFee 8,
       unreturnedKeyFee false].all (· == dollars 100) = true := by decide
 

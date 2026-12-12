@@ -79,8 +79,9 @@ theorem moisture_visits_are_inspections_under_7_6 :
 
 def accessibleHousingRoutes : List (List Nat × String) := [
   ([3, 3], "medical dietary restrictions"), ([5, 4], "accommodation requests"),
-  ([8, 4], "air-conditioning for medical reasons"), ([8, 7], "a medically documented need")]
+  ([8, 4], "air-conditioning for medical reasons"), ([8, 7], "a medically documented need"),
+  ([11, 6], "service animals")]
 
-theorem four_clauses_send_residents_to_accessible_housing :
-    accessibleHousingRoutes.map (·.1) = [[3, 3], [5, 4], [8, 4], [8, 7]] ∧
+theorem five_clauses_send_residents_to_accessible_housing :
+    accessibleHousingRoutes.map (·.1) = [[3, 3], [5, 4], [8, 4], [8, 7], [11, 6]] ∧
       needsTheAccessibleHousingApplication true = true := by decide

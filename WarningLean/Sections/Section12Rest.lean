@@ -45,7 +45,13 @@ inductive BrewingRule where
 def brokeADrinkingRule (broken : DrinkingRule → Night → Prop) (n : Night) : Prop :=
   n.openAlcohol = true ∧ brokeOneOf broken n
 
-def brokeTheRestOfTheDrugRules (n : Night) : Prop := n.cannabis = true ∨ n.otherDrugs = true
+inductive DrugRule where
+  | legalAgeNineteen | noTrafficking | noSubstanceAbuse | notWillfullyPresent
+  | noReturningUnderTheInfluence
+  deriving DecidableEq, Repr
+
+def brokeTheRestOfTheDrugRules (broken : DrugRule → Night → Prop) (n : Night) : Prop :=
+  (n.cannabis = true ∨ n.otherDrugs = true) ∧ brokeOneOf broken n
 
 def brokePolicy29 (n : Night) : Prop := n.smoking = true ∨ n.cannabis = true
 
@@ -65,7 +71,7 @@ theorem nobody_drank_so_no_drinking_rule_was_broken (n : Night)
 
 theorem the_rest_of_the_drug_and_smoking_rules_hold (n : Night) (no_cannabis : n.cannabis = false)
     (no_other_drugs : n.otherDrugs = false) (no_smoking : n.smoking = false) :
-    ¬ brokeTheRestOfTheDrugRules n ∧ ¬ brokePolicy29 n := by
+    (∀ broken, ¬ brokeTheRestOfTheDrugRules broken n) ∧ ¬ brokePolicy29 n := by
   simp [brokeTheRestOfTheDrugRules, brokePolicy29, no_cannabis, no_other_drugs, no_smoking]
 
 theorem the_legislation_sentence_in_12_13_and_12_14_is_attestation_5 (n : Night)
@@ -81,7 +87,7 @@ theorem the_legislation_sentence_in_12_13_and_12_14_is_attestation_5 (n : Night)
 
 example : ¬ actedIrresponsiblyOrHidIdentity night ∧
     (∀ broken, ¬ brokeADrinkingRule broken night) ∧
-    (¬ brokeTheRestOfTheDrugRules night ∧ ¬ brokePolicy29 night) ∧
+    ((∀ broken, ¬ brokeTheRestOfTheDrugRules broken night) ∧ ¬ brokePolicy29 night) ∧
     ¬ brokeOneOf (fun (_ : AccessRule) _ => False) night ∧
     ¬ brokeOneOf (fun (_ : FireRule) _ => False) night ∧
     ¬ brokeOneOf (fun (_ : ApplianceRule) _ => False) night ∧
@@ -103,5 +109,7 @@ example : ¬ actedIrresponsiblyOrHidIdentity night ∧
 example : actedIrresponsiblyOrHidIdentity { night with endangered := true } ∧
     brokeADrinkingRule (fun _ _ => True) { night with openAlcohol := true } ∧
     brokePolicy29 { night with smoking := true } ∧
-    brokeOneOf (fun (r : ApplianceRule) _ => r = .noExtensionCords) night :=
-  ⟨Or.inl rfl, ⟨rfl, .drinkSafely, trivial⟩, Or.inl rfl, ⟨.noExtensionCords, rfl⟩⟩
+    brokeOneOf (fun (r : ApplianceRule) _ => r = .noExtensionCords) night ∧
+    brokeTheRestOfTheDrugRules (fun _ _ => True) { night with otherDrugs := true } :=
+  ⟨Or.inl rfl, ⟨rfl, .drinkSafely, trivial⟩, Or.inl rfl, ⟨.noExtensionCords, rfl⟩,
+    Or.inr rfl, .noTrafficking, trivial⟩

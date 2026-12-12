@@ -36,8 +36,8 @@ inductive NetworkDuty where
 def brokeANetworkDuty (broken : NetworkDuty → Night → Prop) (n : Night) : Prop := ∃ d, broken d n
 
 theorem every_network_duty_was_kept (n : Night) (broken : NetworkDuty → Night → Prop)
-    (no_network_duty_broken : ∀ d, ¬ broken d n) : ¬ brokeANetworkDuty broken n :=
-  fun ⟨d, h⟩ => no_network_duty_broken d h
+    (none_broken : ∀ d, ¬ broken d n) : ¬ brokeANetworkDuty broken n :=
+  fun ⟨d, h⟩ => none_broken d h
 
 example : (∀ usedLine, ¬ misusesNetwork (fun _ => False) (fun _ => False) usedLine night) ∧
     ¬ leftADeviceInsecure night :=

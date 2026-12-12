@@ -11,6 +11,8 @@ import WarningLean.Sections.Section02
 import WarningLean.Sections.Section05
 import WarningLean.Sections.Section07
 import WarningLean.Sections.Section08
+import WarningLean.Sections.Section09
+import WarningLean.Sections.Section10
 
 /-!
 # warning-lean

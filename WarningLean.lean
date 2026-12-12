@@ -3,6 +3,7 @@ import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse
 import WarningLean.NoiseBylaw
+import WarningLean.Noise
 
 /-!
 # warning-lean

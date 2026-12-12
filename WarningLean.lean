@@ -12,6 +12,7 @@ import WarningLean.Terms.Section08
 import WarningLean.Terms.Section09
 import WarningLean.Terms.Section10
 import WarningLean.Terms.Section11
+import WarningLean.Terms.Section12
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse
@@ -29,6 +30,7 @@ import WarningLean.Sections.Section10
 import WarningLean.Sections.Section11
 import WarningLean.Sections.Section11Rest
 import WarningLean.Sections.Section12
+import WarningLean.Sections.Section12Rest
 import WarningLean.Sections.Section13
 import WarningLean.Sections.Section15
 import WarningLean.Tally

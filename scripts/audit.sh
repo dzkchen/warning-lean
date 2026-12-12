@@ -20,7 +20,7 @@ if lean_files | xargs grep -nE "$decl"; then
 fi
 
 if ! lake env lean scripts/Audit.lean; then
-  echo "audit: the headline axiom check above failed" >&2
+  echo "audit: the Lean checks above failed (axioms or coverage)" >&2
   status=1
 fi
 

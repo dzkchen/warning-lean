@@ -6,7 +6,9 @@ import WarningLean.Sections.Section08
 import WarningLean.Sections.Section09
 import WarningLean.Sections.Section10
 import WarningLean.Sections.Section11
+import WarningLean.Sections.Section11Rest
 import WarningLean.Sections.Section12
+import WarningLean.Sections.Section12Rest
 import WarningLean.Sections.Section13
 import WarningLean.Sections.Section15
 
@@ -58,3 +60,51 @@ def independent : List Ruling := [
   ⟨[11, 8], _, fun otherLaw => laws_clause_is_independent night otherLaw rfl rfl rfl rfl rfl rfl
     rfl rfl rfl rfl rfl rfl⟩,
   ⟨[12, 12], _, party_clause_is_independent night rfl rfl (by decide) rfl⟩]
+
+def moreKept : List Ruling := [
+  ⟨[5, 3], _, fun occupies => nobody_else_occupied_a_residence_room night occupies rfl rfl⟩,
+  ⟨[7, 1], _, no_key_was_left_out night rfl⟩,
+  ⟨[7, 4], _, fun reported => no_hazard_report_was_owed night reported rfl⟩,
+  ⟨[8, 1], _, fun added => no_room_furniture_was_added_or_taken night added rfl rfl rfl⟩,
+  ⟨[8, 7], _, fun duty => moisture_duties_stop_at_the_bedroom_door night duty rfl rfl⟩,
+  ⟨[9, 1], _, fun broken h => every_network_duty_was_kept night broken h⟩,
+  ⟨[10, 1], _, the_lounge_was_kept_sanitary_and_nothing_was_billed night rfl rfl⟩,
+  ⟨[10, 2], _, fun broken h => every_pest_duty_was_kept night broken h⟩,
+  ⟨[11, 2], _, fun IsGuest barred reported =>
+    And.intro (the_game_was_shorter_than_any_guest_stay night IsGuest rfl rfl)
+      (And.intro (no_overnight_guest_in_any_barred_period night IsGuest barred rfl)
+        (nobody_needed_reporting night reported rfl))⟩,
+  ⟨[11, 2], _, fun broken h => every_host_duty_was_kept night broken h⟩,
+  ⟨[11, 4], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).1⟩,
+  ⟨[11, 5], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.1⟩,
+  ⟨[11, 6], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.2.1⟩,
+  ⟨[11, 7], _, fun broken h => every_eating_rule_was_kept night broken h⟩,
+  ⟨[11, 9], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.2.2⟩,
+  ⟨[12, 1], _, everyone_behaved_responsibly_and_identified_themselves night rfl rfl⟩,
+  ⟨[12, 2], _, fun (broken : AccessRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 3], _, fun (broken : FireRule → Night → Prop) h => kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 4], _, fun (broken : ApplianceRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 6], _, fun (broken : ElectricalRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 7], _, fun (broken : DangerRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 8], _, fun (broken : DangerRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 9], _, fun (broken : DangerRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 11], _, fun broken => nobody_drank_so_no_drinking_rule_was_broken night broken rfl⟩,
+  ⟨[12, 12], _, fun (broken : BrewingRule → Night → Prop) h =>
+    kept_when_none_is_broken broken night h⟩,
+  ⟨[12, 13], _, (the_rest_of_the_drug_and_smoking_rules_hold night rfl rfl rfl).1⟩,
+  ⟨[12, 14], _, (the_rest_of_the_drug_and_smoking_rules_hold night rfl rfl rfl).2⟩,
+  ⟨[13, 1], _, nobody_undermined_staff_or_skipped_a_meeting night rfl⟩,
+  ⟨[13, 2], _, nobody_undermined_staff_or_skipped_a_meeting night rfl⟩,
+  ⟨[15, 2], _, public_health_measures_were_followed night rfl rfl⟩]
+
+def repeatsAttestation5 : List Ruling := [
+  ⟨[12, 13], _, fun otherRule => the_legislation_sentence_in_12_13_and_12_14_is_attestation_5 night
+    otherRule rfl rfl rfl rfl rfl rfl rfl rfl rfl⟩,
+  ⟨[12, 14], _, fun otherRule => the_legislation_sentence_in_12_13_and_12_14_is_attestation_5 night
+    otherRule rfl rfl rfl rfl rfl rfl rfl rfl rfl⟩]

@@ -1,4 +1,5 @@
 import WarningLean.Tally
+import WarningLean.Coverage
 
 theorem noise_is_open_and_commercial_use_is_kept (n : Night) (usedLine : Bool)
     (otherLaw : Night → Prop) (not_silent : n.notSilent = true) (starts_at_eleven : n.start = 23)
@@ -19,14 +20,20 @@ theorem noise_is_open_and_commercial_use_is_kept (n : Night) (usedLine : Bool)
     commercial_use_clause_is_kept n usedLine no_money no_bank no_cut no_fee same_odds
       nobody_in_the_betting_business⟩
 
-example (usedLine : Bool) := noise_is_open_and_commercial_use_is_kept night usedLine (fun _ => False)
-  rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl (fun h => h)
+example (usedLine : Bool) :=
+  noise_is_open_and_commercial_use_is_kept night usedLine (fun _ => False) rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl (fun h => h)
 
 theorem conduct_clauses_split_34_kept_5_independent :
     kept.length = 34 ∧ independent.length = 5 ∧
       ((kept ++ independent).map (·.clause)).eraseDups.length = 39 ∧
-      (kept ++ independent).all (fun r => (numbers body).contains r.clause) := by
+      (kept ++ independent).all (fun r => (numbers body).contains r.clause) ∧
+      (moreKept ++ repeatsAttestation5).all
+        (fun r => ((kept ++ independent).map (·.clause)).contains r.clause) := by
   decide
+
+theorem the_rest_of_the_contract_is_formalized :
+    coverage.map (·.number) = numbers body ∧ formalizedClauses.length = 115 :=
+  every_heading_is_formalized
 
 theorem the_document_has_seven_irregularities :
     usedTwice (numbers body) = [[2, 0]] ∧
@@ -45,4 +52,5 @@ theorem the_document_has_seven_irregularities :
 
 #print axioms noise_is_open_and_commercial_use_is_kept
 #print axioms conduct_clauses_split_34_kept_5_independent
+#print axioms the_rest_of_the_contract_is_formalized
 #print axioms the_document_has_seven_irregularities

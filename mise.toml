@@ -1,0 +1,7 @@
+[tasks.build]
+description = "Build the library"
+run = "lake build"
+
+[tasks.check]
+description = "Everything that has to pass before a commit"
+run = "lake build"

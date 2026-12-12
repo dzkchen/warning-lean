@@ -53,7 +53,8 @@ def enterableWithoutNotice : List EntryReason :=
 
 /-- 7.6 University personnel entering rooms/suites, p. 10: "Except in the event of an emergency or
   safety related concern, notice of entry, other than for a work order, will be provided at least 24
-  hours in advance." -/
+  hours in advance." We count health, safety, welfare and water damage as the emergency or safety
+  cases. -/
 def noticeHours : EntryReason → Nat
   | .emergency | .healthSafetyOrWelfare | .waterDamage | .workOrder => 0
   | _ => 24

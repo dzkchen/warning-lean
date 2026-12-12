@@ -1,7 +1,8 @@
 import WarningLean.Terms.Section06
 
 /-- 7.2 Lost keys, p. 10: "If after 7 days your key(s) have not been returned, you will be assessed
-  a $100 fee to cover the cost of a lock change. Roommates will receive a new key free of charge." -/
+  a $100 fee to cover the cost of a lock change. Roommates will receive a new key free of
+  charge." -/
 def lostKeyFee (daysMissing : Nat) : Money := if 7 < daysMissing then dollars 100 else 0
 
 def spareKeyDays : Nat := 7
@@ -29,8 +30,9 @@ inductive Discipline where
   deriving DecidableEq, Repr
 
 /-- 7.5 Room lockout, p. 10: "If being locked out becomes a pattern of behaviour, you will be
-  expected to meet with your Residence Life Co-ordinator and disciplinary action, up to and including
-  a fine, is possible." Whether lockouts form a pattern is left to the parameter pattern. -/
+  expected to meet with your Residence Life Co-ordinator and disciplinary action, up to and
+  including a fine, is possible." Whether lockouts form a pattern is left to the parameter
+  pattern. -/
 def lockoutMayLeadTo (pattern : Bool) : List Discipline :=
   if pattern then [.meetingWithTheRlc, .disciplinaryAction, .fine] else [.none]
 

@@ -55,9 +55,9 @@ theorem a_single_costs_more_than_a_double_wherever_both_exist :
       !(s.residence == d.residence && s.occupancy == .single && d.occupancy == .double) ||
         decide (d.fee < s.fee))) = true := by decide
 
-/-- 3.2 Meal plan fees, p. 4: "You have a full cooking facility in your suite so you can prepare your
-  own food in accordance with health and safety standards, all applicable laws, and University of
-  Waterloo regulations and policies." The three residences that require a Traditional plan are
+/-- 3.2 Meal plan fees, p. 4: "You have a full cooking facility in your suite so you can prepare
+  your own food in accordance with health and safety standards, all applicable laws, and University
+  of Waterloo regulations and policies." The three residences that require a Traditional plan are
   listed as true. -/
 def mealPlanRequired : Residence → Bool
   | .millarHall | .ronEydtVillage | .village1 => true

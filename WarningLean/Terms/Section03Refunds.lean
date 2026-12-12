@@ -35,8 +35,8 @@ theorem the_last_day_to_pay_is_the_first_day_of_the_contract (t : TermDates) :
     lastDayToPay t = contractBegins t := rfl
 
 /-- 3.6 Refunds, p. 5: "A non‑refundable $500 administration fee is deducted from any residence fee
-  refund. This fee applies to all approved cancellations, regardless of when the cancellation request
-  is submitted." -/
+  refund. This fee applies to all approved cancellations, regardless of when the cancellation
+  request is submitted." -/
 def refundAdministrationFee : Money := dollars 500
 
 def proratedRefund (fee : Money) (termNights nightsUntilFilled : Nat) : Money :=

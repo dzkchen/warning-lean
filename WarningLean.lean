@@ -7,6 +7,8 @@ import WarningLean.Noise
 import WarningLean.Nuisance
 import WarningLean.Index
 import WarningLean.Structure
+import WarningLean.Sections.Section02
+import WarningLean.Sections.Section05
 
 /-!
 # warning-lean

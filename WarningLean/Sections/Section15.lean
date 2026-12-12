@@ -13,16 +13,13 @@ def brokeADiseasePolicy (n : Night) : Prop := n.diseasePolicyBroken = true
 def unmaskedInASharedSpace (masked : Night → Prop) (n : Night) : Prop :=
   n.maskingRequired = true ∧ n.place.commonArea = true ∧ ¬ masked n
 
-def skippedPublicHealthMeasures (n : Night) : Prop := n.diseasePolicyBroken = true
-
 def actedUnsafelyInADisease (n : Night) : Prop := n.diseasePolicyBroken = true ∨ n.illness = true
 
 theorem public_health_measures_were_followed (n : Night)
     (no_disease_policy_broken : n.diseasePolicyBroken = false)
     (nobody_was_ill : n.illness = false) :
-    ¬ skippedPublicHealthMeasures n ∧ ¬ actedUnsafelyInADisease n := by
-  simp [skippedPublicHealthMeasures, actedUnsafelyInADisease, no_disease_policy_broken,
-    nobody_was_ill]
+    ¬ actedUnsafelyInADisease n := by
+  simp [actedUnsafelyInADisease, no_disease_policy_broken, nobody_was_ill]
 
 theorem no_disease_policy_was_broken (n : Night)
     (no_disease_policy_broken : n.diseasePolicyBroken = false) : ¬ brokeADiseasePolicy n := by
@@ -33,10 +30,12 @@ theorem nobody_owed_a_mask (n : Night) (masked : Night → Prop)
   simp [unmaskedInASharedSpace, no_masking_requirement]
 
 example : ¬ brokeADiseasePolicy night ∧ (∀ masked, ¬ unmaskedInASharedSpace masked night) ∧
-    ¬ skippedPublicHealthMeasures night ∧ ¬ actedUnsafelyInADisease night :=
+    ¬ actedUnsafelyInADisease night :=
   ⟨no_disease_policy_was_broken night rfl, fun masked => nobody_owed_a_mask night masked rfl,
     public_health_measures_were_followed night rfl rfl⟩
 
 example : brokeADiseasePolicy { night with diseasePolicyBroken := true } ∧
     unmaskedInASharedSpace (fun _ => False) { night with maskingRequired := true } :=
   ⟨rfl, rfl, rfl, fun h => h⟩
+
+example : actedUnsafelyInADisease { night with illness := true } := Or.inr rfl

@@ -75,11 +75,11 @@ def moreKept : List Ruling := [
       (And.intro (no_overnight_guest_in_any_barred_period night IsGuest barred rfl)
         (nobody_needed_reporting night reported rfl))⟩,
   ⟨[11, 2], _, fun broken h => every_host_duty_was_kept night broken h⟩,
-  ⟨[11, 4], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).1⟩,
-  ⟨[11, 5], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.1⟩,
-  ⟨[11, 6], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.2.1⟩,
+  ⟨[11, 4], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl rfl).1⟩,
+  ⟨[11, 5], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl rfl).2.1⟩,
+  ⟨[11, 6], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl rfl).2.2.1⟩,
   ⟨[11, 7], _, fun broken h => every_eating_rule_was_kept night broken h⟩,
-  ⟨[11, 9], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl).2.2.2⟩,
+  ⟨[11, 9], _, (the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl rfl).2.2.2⟩,
   ⟨[12, 1], _, everyone_behaved_responsibly_and_identified_themselves night rfl rfl⟩,
   ⟨[12, 2], _, fun (broken : AccessRule → Night → Prop) h =>
     kept_when_none_is_broken broken night h⟩,
@@ -99,8 +99,8 @@ def moreKept : List Ruling := [
     kept_when_none_is_broken broken night h⟩,
   ⟨[12, 13], _, (the_rest_of_the_drug_and_smoking_rules_hold night rfl rfl rfl).1⟩,
   ⟨[12, 14], _, (the_rest_of_the_drug_and_smoking_rules_hold night rfl rfl rfl).2⟩,
-  ⟨[13, 1], _, nobody_undermined_staff_or_skipped_a_meeting night rfl⟩,
-  ⟨[13, 2], _, nobody_undermined_staff_or_skipped_a_meeting night rfl⟩,
+  ⟨[13, 1], _, nobody_undermined_staff_or_skipped_a_meeting night rfl rfl⟩,
+  ⟨[13, 2], _, nobody_undermined_staff_or_skipped_a_meeting night rfl rfl⟩,
   ⟨[15, 2], _, public_health_measures_were_followed night rfl rfl⟩]
 
 def repeatsAttestation5 : List Ruling := [

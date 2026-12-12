@@ -16,6 +16,9 @@ import WarningLean.Terms.Section12
 import WarningLean.Terms.Section13
 import WarningLean.Terms.Section13Process
 import WarningLean.Terms.Section14
+import WarningLean.Terms.Section15
+import WarningLean.Terms.Section15Rest
+import WarningLean.Terms.Section16
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse

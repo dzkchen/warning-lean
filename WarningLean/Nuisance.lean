@@ -55,6 +55,22 @@ theorem laws_clause_comes_down_to_nuisance (R : NuisanceReading) (otherLaw : Nig
     nobody_in_the_betting_business
   simp [breaksLawsClause, nobody_endangered, nothing_damaged, nobody_attacked, kept]
 
+theorem laws_clause_is_independent (n : Night) (otherLaw : Night → Prop)
+    (not_silent : n.notSilent = true) (starts_at_eleven : n.start = 23)
+    (no_complaint : n.complaint = false)
+    (no_money : n.moneyAtStake = false) (no_bank : n.bank = false) (no_cut : n.cut = false)
+    (no_fee : n.fee = false) (same_odds : n.equalOdds = true)
+    (nobody_in_the_betting_business : n.bettingBusiness = false)
+    (nobody_endangered : n.endangered = false) (nothing_damaged : n.damage = false)
+    (nobody_attacked : n.dignityAttacked = false) (no_other_law_broken : ¬ otherLaw n) :
+    independentOfTheFacts (fun R => breaksLawsClause R otherLaw) strictNuisance lenientNuisance
+      n := by
+  have kept := laws_clause_is_kept_on_gaming n no_money no_bank no_cut no_fee same_odds
+    nobody_in_the_betting_business
+  simp [independentOfTheFacts, breaksLawsClause, strictNuisance, lenientNuisance,
+    soundInQuietHours, complained, inQuietHours, not_silent, starts_at_eleven, no_complaint,
+    nobody_endangered, nothing_damaged, nobody_attacked, kept, no_other_law_broken]
+
 example : independentOfTheFacts NuisanceReading.nuisance strictNuisance lenientNuisance night ∧
     independentOfTheFacts NuisanceReading.interferes strictNuisance lenientNuisance night ∧
     ∀ R otherLaw, breaksLawsClause R otherLaw night ↔
@@ -63,6 +79,10 @@ example : independentOfTheFacts NuisanceReading.nuisance strictNuisance lenientN
     peaceful_use_clause_is_independent night rfl rfl rfl,
     fun R otherLaw => laws_clause_comes_down_to_nuisance R otherLaw night
       rfl rfl rfl rfl rfl rfl rfl rfl rfl⟩
+
+example : independentOfTheFacts (fun R => breaksLawsClause R (fun _ => False)) strictNuisance
+    lenientNuisance night :=
+  laws_clause_is_independent night _ rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl (fun h => h)
 
 example : lenientNuisance.nuisance { night with complaint := true } := rfl
 

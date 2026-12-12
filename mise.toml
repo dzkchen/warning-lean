@@ -4,4 +4,4 @@ run = "lake build"
 
 [tasks.check]
 description = "Everything that has to pass before a commit"
-run = "lake build"
+run = ["lake build", "scripts/audit.sh"]

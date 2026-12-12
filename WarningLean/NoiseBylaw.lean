@@ -1,6 +1,6 @@
 import WarningLean.Incident
 
-def inWindow (a b : Nat) (n : Night) : Prop := a ≤ n.start ∧ n.finish ≤ b
+def inWindow (a b : Nat) (n : Night) : Prop := n.start < b ∧ a < n.finish
 
 structure BylawCase where
   isNoise : Night → Prop
@@ -12,7 +12,7 @@ def bylawBreach (r : BylawCase) (n : Night) : Prop :=
   r.isNoise n ∧ r.clearlyAudibleAtReception n ∧
     ((r.amplified n ∧ inWindow 17 31 n) ∨ (r.yelling n ∧ inWindow 23 31 n))
 
-def inQuietHours (n : Night) : Prop := 23 ≤ n.start
+def inQuietHours (n : Night) : Prop := 23 ≤ n.start ∨ 23 < n.finish
 
 theorem the_clock_does_not_help (r : BylawCase) (n : Night)
     (starts_at_eleven : n.start = 23) (ends_at_three : n.finish = 27) :
@@ -29,3 +29,8 @@ example : night.start = 23 ∧ night.finish = 27 := ⟨rfl, rfl⟩
 example : ¬ bylawBreach ⟨fun _ => True, fun _ => True, fun _ => True, fun _ => True⟩
     { night with start := 12, finish := 16 } := by
   simp [bylawBreach, inWindow]
+
+example : inWindow 23 31 { night with start := 22, finish := 24 } ∧
+    inQuietHours { night with start := 22, finish := 24 } ∧
+    ¬ inQuietHours { night with start := 12, finish := 16 } := by
+  simp [inWindow, inQuietHours]

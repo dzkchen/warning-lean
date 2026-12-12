@@ -21,8 +21,8 @@ def kept : List Ruling := [
   ⟨[8, 4], _, no_air_conditioner_was_installed night rfl⟩,
   ⟨[8, 5], _, nothing_was_damaged night rfl⟩,
   ⟨[8, 7], _, fun reported => no_mold_report_was_owed night reported rfl⟩,
-  ⟨[9, 1], _, fun slows usedLine => the_network_was_not_misused night slows usedLine rfl rfl rfl
-    rfl rfl rfl⟩,
+  ⟨[9, 1], _, fun onTheList slows usedLine => the_network_was_not_misused night onTheList slows
+    usedLine rfl rfl rfl rfl rfl rfl⟩,
   ⟨[9, 2], _, devices_were_secure night rfl⟩,
   ⟨[10, 1], _, the_lounge_was_left_as_found night rfl⟩,
   ⟨[10, 2], _, nobody_brought_bedbugs_to_the_lounge night rfl⟩,

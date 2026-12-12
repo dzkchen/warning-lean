@@ -15,9 +15,9 @@ def uwBreach (R : NoiseReading) (n : Night) : Prop := inQuietHours n ∧ R.quiet
   every resident expects to be able to work and sleep in peace and quiet. Noise levels must not
   infringe on someone else's reasonable expectations and shall conform to the University’s rules
   on noise or the municipality’s noise bylaws. Failure to comply with reasonable noise
-  requirements shall constitute grounds for eviction from residence." We read "conform to A or B"
-  literally, so a breach of that sentence needs both rules broken, and the undefined terms are the
-  fields of a NoiseReading. -/
+  requirements shall constitute grounds for eviction from residence." We read "or" literally, so a
+  breach of that sentence needs both rules broken, and the undefined terms are the fields of a
+  NoiseReading. -/
 def breaksNoise (R : NoiseReading) (n : Night) : Prop :=
   n.subwoofer = true ∨ R.infringes n ∨ (uwBreach R n ∧ bylawBreach R.bylaw n)
 

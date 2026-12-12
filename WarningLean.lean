@@ -1,4 +1,5 @@
 import WarningLean.Contract
+import WarningLean.Incident
 
 /-!
 # warning-lean

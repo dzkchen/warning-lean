@@ -35,6 +35,8 @@ theorem a_qualified_replacement_fills_the_space_as_3_6_requires (r : Replacement
   simp [qualifiedReplacement] at qualified
   exact qualified.1.1
 
+example : qualifiedReplacement ⟨false, false, false⟩ = true := rfl
+
 example :
     refundOrder [(1, ⟨2026, 9, 20⟩), (2, ⟨2026, 9, 3⟩), (3, ⟨2026, 9, 11⟩)] = [2, 3, 1] := by
   decide
@@ -78,13 +80,22 @@ def placedOnTheRefundList : Exit → Bool
   | .cancelledAfterMoveIn => true
   | _ => false
 
-theorem only_revocation_and_an_early_deferral_exit_for_free (d : Date) :
-    exitFee .offerRevoked = 0 ∧ exitFee (.deferralApproved ⟨2026, 7, 31⟩) = 0 ∧
-      exitFee (.deferralApproved ⟨2026, 8, 1⟩) = dollars 500 ∧
-      exitFee .acceptanceWithdrawn = dollars 500 ∧ exitFee .repeatBeforeArrival = dollars 500 ∧
-      (exitFee (.deferralApproved d) = 0 ↔ initialPaymentMayBeRefunded false (some d) = true) := by
-  refine ⟨rfl, by decide, by decide, rfl, rfl, ?_⟩
+theorem only_revocation_and_an_early_deferral_exit_for_free (e : Exit) :
+    (exitFee e = 0 ∧ owesTheFullFee e = false) ↔
+      (e = .offerRevoked ∨ ∃ d, e = .deferralApproved d ∧ d < deferralCutoff) := by
+  cases e with
+  | deferralApproved d =>
+    by_cases h : d < deferralCutoff <;> simp [exitFee, owesTheFullFee, h, dollars]
+  | _ => simp [exitFee, owesTheFullFee, dollars]
+
+theorem a_free_deferral_is_one_whose_initial_payment_may_be_refunded (d : Date) :
+    exitFee (.deferralApproved d) = 0 ↔ initialPaymentMayBeRefunded false (some d) = true := by
   by_cases h : d < deferralCutoff <;> simp [exitFee, initialPaymentMayBeRefunded, h, dollars]
+
+example : exitFee (.deferralApproved ⟨2026, 7, 31⟩) = 0 ∧
+    exitFee (.deferralApproved ⟨2026, 8, 1⟩) = dollars 500 ∧
+    exitFee .acceptanceWithdrawn = dollars 500 ∧ exitFee .evicted = 0 ∧
+    owesTheFullFee .evicted = true := by decide
 
 theorem every_academic_withdrawal_fee_is_the_refund_administration_fee :
     [Exit.acceptanceWithdrawn, .repeatBeforeArrival, .repeatAfterArrival,

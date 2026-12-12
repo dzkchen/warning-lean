@@ -107,15 +107,16 @@ theorem one_move_out_deadline_falls_after_the_contract_ends (e : TermEnd) (t : T
 
 theorem a_day_late_costs_2400_dollars : lateMoveOutFine 24 = dollars 2400 := by decide
 
-/-- 6.5 Move-out (all students), p. 9: "Students accept financial responsibility for any missing
-  furniture/fixtures, or any damages found in the student’s personal or shared residence space
-  (billed to student account)." -/
-def payableAtMoveOut (missing damages cleaning packing : Money) : Money :=
-  missing + damages + max cleaning (dollars 100) + max packing (dollars 100)
-
 def cleaningCharge (assessed : Money) : Money := max assessed (dollars 100)
 
 def latePackingCharge (assessed : Money) : Money := max assessed (dollars 100)
+
+/-- 6.5 Move-out (all students), p. 9: "Students accept financial responsibility for any missing
+  furniture/fixtures, or any damages found in the student’s personal or shared residence space
+  (billed to student account)." A cleaning or packing charge is owed only when one is assessed. -/
+def payableAtMoveOut (missing damages : Money) (cleaning packing : Option Money) : Money :=
+  missing + damages + (cleaning.map cleaningCharge).getD 0 +
+    (packing.map latePackingCharge).getD 0
 
 def accessDisabledWhenBelongingsRemain (belongingsLeft : Bool) : Bool := belongingsLeft
 
@@ -127,3 +128,15 @@ theorem cleaning_and_packing_each_cost_at_least_100 (cleaning packing : Money) :
     dollars 100 ≤ cleaningCharge cleaning ∧ dollars 100 ≤ latePackingCharge packing := by
   simp only [cleaningCharge, latePackingCharge, Money] at *
   omega
+
+example : payableAtMoveOut 0 0 none none = 0 ∧
+    payableAtMoveOut 0 0 (some 0) none = dollars 100 ∧
+    payableAtMoveOut (dollars 40) 0 (some (dollars 150)) (some 0) = dollars 290 := by decide
+
+example : (⟨⟨2026, 9, 8⟩, 9⟩ : Moment) ≤ Date.at ⟨2026, 9, 8⟩ 12 ∧
+    Date.at ⟨2026, 9, 8⟩ 12 < (⟨⟨2026, 9, 8⟩, 13⟩ : Moment) := by decide
+
+example : moveOutDeadline ⟨⟨⟨2026, 12, 20⟩, 12⟩, ⟨2026, 12, 23⟩, ⟨2026, 12, 8⟩, ⟨2026, 12, 23⟩,
+    ⟨2026, 12, 23⟩⟩ .upperYear < contractEnds ⟨⟨2026, 9, 9⟩, ⟨2026, 9, 9⟩, ⟨2026, 12, 8⟩,
+    ⟨2026, 12, 23⟩⟩ :=
+  (one_move_out_deadline_falls_after_the_contract_ends _ _ rfl).1

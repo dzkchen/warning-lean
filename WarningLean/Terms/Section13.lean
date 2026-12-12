@@ -109,3 +109,7 @@ example : mayImpose .relocation ⟨false, true, false, false, false, false, fals
 theorem mediation_appears_in_5_2_and_13_4_3 :
     "mediation" ∈ roommateChallengesExpect ∧ Sanction.mediation ∈ sanctionsList13_4 ∧
       mediationCooperationIsExpected = true := by decide
+
+example : mayImpose .fine ⟨true, false, false, false, false, false, false, false⟩ = true ∧
+    mayImpose .eviction ⟨true, false, false, false, false, false, false, false⟩ = true := by
+  decide

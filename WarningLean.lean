@@ -1,3 +1,8 @@
+import WarningLean.Contract
+import WarningLean.Incident
+import WarningLean.CriminalCode
+import WarningLean.CommercialUse
+
 /-!
 # warning-lean
 

@@ -1,5 +1,5 @@
 inductive Space where
-  | bedroom | floorLounge | hallway | stairwell | lobby | sharedKitchen
+  | bedroom | floorLounge | hallway | stairwell | lobby | sharedKitchen | diningRoom
   deriving DecidableEq, Repr
 
 def Space.exclusive : Space → Bool

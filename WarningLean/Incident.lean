@@ -64,6 +64,7 @@ structure Assumed where
   otherDrugs : Bool
   diseasePolicyBroken : Bool
   maskingRequired : Bool
+  guestUnaccompanied : Bool
   deriving Repr
 
 structure Night extends Setting, Stakes, Sound, Conduct, Assumed
@@ -129,6 +130,7 @@ def nothingElseHappened : Assumed where
   otherDrugs := false
   diseasePolicyBroken := false
   maskingRequired := false
+  guestUnaccompanied := false
 
 def night : Night where
   toSetting := anOrdinaryLounge

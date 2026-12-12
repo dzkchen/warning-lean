@@ -2,6 +2,7 @@ import WarningLean.Contract
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse
+import WarningLean.Index
 
 /-!
 # warning-lean

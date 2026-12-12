@@ -40,7 +40,9 @@ inductive Sanction where
 
 /-- 13.4 Sanctions, p. 21: "The residence reserves the right to determine appropriate sanctions even
   if the student withdraws from the residence, is no longer enrolled in classes, or subsequently
-  fails to meet the definition of a student while a disciplinary matter is pending." -/
+  fails to meet the definition of a student while a disciplinary matter is pending." We model
+  every sanction but mediation and relocation as needing a breach, which 13.1 implies and 13.4
+  does not state. -/
 def sanctionsList13_4 : List Sanction :=
   [.fine, .communityService, .mediation, .educationalSanction, .noticeOfBehaviour, .relocation,
     .eviction]

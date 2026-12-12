@@ -11,10 +11,10 @@ inductive CriminalOutcome where
   | none | pending | convicted | resolvedInTheStudentsFavour
   deriving DecidableEq, Repr
 
-/-- 13.5 Legal proceedings, p. 22: "In such instances, the residence administration may proceed
-  with disciplinary action independently of any criminal proceeding involving the same conduct and
-  may impose sanctions for inappropriate conduct even if such criminal proceeding is not yet resolved
-  or is resolved in the student's favour." -/
+/-- 13.5 Legal proceedings, p. 22: "In such instances, the residence administration may proceed with
+  disciplinary action independently of any criminal proceeding involving the same conduct and may
+  impose sanctions for inappropriate conduct even if such criminal proceeding is not yet resolved or
+  is resolved in the student's favour." -/
 def mayDisciplineGiven (_ : CriminalOutcome) : Bool := true
 
 theorem discipline_does_not_wait_for_a_criminal_result (o : CriminalOutcome) :

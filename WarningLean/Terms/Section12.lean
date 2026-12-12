@@ -77,7 +77,8 @@ def liableForInjury : Bool := false
 def injuryCausesListed : List String :=
   ["conduct of students or guests", "dangerous activities", "fights", "contests", "games",
     "parties", "sporting activities", "assault", "impairment", "intoxication",
-    "alcohol or drugs", "alcohol delivery", "entry to non-residential areas", "damage or alteration"]
+    "alcohol or drugs", "alcohol delivery", "entry to non-residential areas",
+    "damage or alteration"]
 
 def contentsInsuranceIsEncouraged : Bool := true
 

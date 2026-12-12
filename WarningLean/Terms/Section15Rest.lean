@@ -19,7 +19,8 @@ theorem a_health_reassignment_can_hold_a_fee_1781_dollars_below_the_room (stayed
       feeAfterAHealthReassignment (dollars 4127) (dollars 4127) stayed = dollars 4127 := by
   cases stayed <;> decide
 
-def mayRequireAtAnyTime : List String := ["vaccination status", "proof of vaccination", "test results"]
+def mayRequireAtAnyTime : List String :=
+  ["vaccination status", "proof of vaccination", "test results"]
 
 def collectionAuthority : List String :=
   ["University of Waterloo Act, 1972", "FIPPA, R.S.O. 1990, c. F. 31"]

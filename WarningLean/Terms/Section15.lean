@@ -26,14 +26,15 @@ def mayRequestAnAccommodation (required medicalOrCodeGround : Bool) : Bool :=
   required && medicalOrCodeGround
 
 /-- 15.1.4 Refusal to Get Vaccinated or Submit Proof of Vaccination, p. 24: "In the event that the
-  University of Waterloo brings back or imposes requirements for proof of vaccination if you have not
-  received your required vaccinations and have not been granted an exemption as the result of an
+  University of Waterloo brings back or imposes requirements for proof of vaccination if you have
+  not received your required vaccinations and have not been granted an exemption as the result of an
   accommodation, you will not be permitted to live in residence and your residence contract may be
   terminated." -/
 def mayLiveInResidence (required vaccinated exempted : Bool) : Bool :=
   !required || vaccinated || exempted
 
-theorem vaccination_rules_bind_only_once_a_requirement_is_imposed (vaccinated exempted ground : Bool) :
+theorem vaccination_rules_bind_only_once_a_requirement_is_imposed
+    (vaccinated exempted ground : Bool) :
     proofIsOwed false = false ∧ mayRequestAnAccommodation false ground = false ∧
       mayLiveInResidence false vaccinated exempted = true ∧
       mayLiveInResidence true false false = false := by

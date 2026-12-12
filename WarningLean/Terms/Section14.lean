@@ -6,7 +6,8 @@ def donsLiveInTheBuilding : Bool := true
 
 def donsAreOnCall : String := "daily"
 
-def tutoringOffers : List String := ["regular tutoring hours", "midterm exam prep", "final exam prep"]
+def tutoringOffers : List String :=
+  ["regular tutoring hours", "midterm exam prep", "final exam prep"]
 
 theorem dons_live_in_and_tutoring_covers_both_exam_seasons :
     donsLiveInTheBuilding = true ∧ tutoringOffers.length = 3 := by decide

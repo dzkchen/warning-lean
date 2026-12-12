@@ -18,7 +18,8 @@ def skippedPublicHealthMeasures (n : Night) : Prop := n.diseasePolicyBroken = tr
 def actedUnsafelyInADisease (n : Night) : Prop := n.diseasePolicyBroken = true ∨ n.illness = true
 
 theorem public_health_measures_were_followed (n : Night)
-    (no_disease_policy_broken : n.diseasePolicyBroken = false) (nobody_was_ill : n.illness = false) :
+    (no_disease_policy_broken : n.diseasePolicyBroken = false)
+    (nobody_was_ill : n.illness = false) :
     ¬ skippedPublicHealthMeasures n ∧ ¬ actedUnsafelyInADisease n := by
   simp [skippedPublicHealthMeasures, actedUnsafelyInADisease, no_disease_policy_broken,
     nobody_was_ill]

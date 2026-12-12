@@ -26,7 +26,8 @@ def mayBeRequiredToSelfIsolate : Bool := true
 
 def mayNotifyPublicHealthOnNonCompliance : Bool := true
 
-def serviceAnimalsNeed : List String := ["Accessible Housing registration", "Service Animal Verification"]
+def serviceAnimalsNeed : List String :=
+  ["Accessible Housing registration", "Service Animal Verification"]
 
 def cafeteriasHoldingDishes : List Residence := [.millarHall, .ronEydtVillage, .village1]
 

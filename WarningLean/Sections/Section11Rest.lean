@@ -70,7 +70,8 @@ example : (∀ IsGuest barred reported, ¬ overstayedAsAGuest IsGuest night ∧
   ⟨fun IsGuest barred reported => ⟨the_game_was_shorter_than_any_guest_stay night IsGuest rfl rfl,
       no_overnight_guest_in_any_barred_period night IsGuest barred rfl,
       nobody_needed_reporting night reported rfl⟩,
-    every_host_duty_was_kept night _ (fun _ h => h), every_eating_rule_was_kept night _ (fun _ h => h),
+    every_host_duty_was_kept night _ (fun _ h => h),
+    every_eating_rule_was_kept night _ (fun _ h => h),
     the_rest_of_11_4_to_11_6_and_11_9_holds night rfl rfl rfl rfl⟩
 
 example : overstayedAsAGuest (fun _ => True) { night with finish := 71 } ∧

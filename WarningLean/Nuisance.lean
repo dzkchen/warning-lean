@@ -36,14 +36,6 @@ theorem peaceful_use_clause_is_independent (n : Night)
   simp [independentOfTheFacts, strictNuisance, lenientNuisance, soundInQuietHours, complained,
     inQuietHours, not_silent, starts_at_eleven, no_complaint]
 
-theorem laws_clause_is_kept_on_gaming (n : Night)
-    (no_money : n.moneyAtStake = false) (no_bank : n.bank = false) (no_cut : n.cut = false)
-    (no_fee : n.fee = false) (same_odds : n.equalOdds = true)
-    (nobody_in_the_betting_business : n.bettingBusiness = false) :
-    ¬ illegalGamingOperation n :=
-  poker_night_was_not_an_illegal_gaming_operation n no_money no_bank no_cut no_fee same_odds
-    nobody_in_the_betting_business
-
 theorem laws_clause_comes_down_to_nuisance (R : NuisanceReading) (otherLaw : Night → Prop)
     (n : Night) (nobody_endangered : n.endangered = false) (nothing_damaged : n.damage = false)
     (nobody_attacked : n.dignityAttacked = false)
@@ -51,8 +43,8 @@ theorem laws_clause_comes_down_to_nuisance (R : NuisanceReading) (otherLaw : Nig
     (no_fee : n.fee = false) (same_odds : n.equalOdds = true)
     (nobody_in_the_betting_business : n.bettingBusiness = false) :
     breaksLawsClause R otherLaw n ↔ R.interferes n ∨ R.nuisance n ∨ otherLaw n := by
-  have kept := laws_clause_is_kept_on_gaming n no_money no_bank no_cut no_fee same_odds
-    nobody_in_the_betting_business
+  have kept := poker_night_was_not_an_illegal_gaming_operation n no_money no_bank no_cut no_fee
+    same_odds nobody_in_the_betting_business
   simp [breaksLawsClause, nobody_endangered, nothing_damaged, nobody_attacked, kept]
 
 theorem laws_clause_is_independent (n : Night) (otherLaw : Night → Prop)
@@ -65,8 +57,8 @@ theorem laws_clause_is_independent (n : Night) (otherLaw : Night → Prop)
     (nobody_attacked : n.dignityAttacked = false) (no_other_law_broken : ¬ otherLaw n) :
     independentOfTheFacts (fun R => breaksLawsClause R otherLaw) strictNuisance lenientNuisance
       n := by
-  have kept := laws_clause_is_kept_on_gaming n no_money no_bank no_cut no_fee same_odds
-    nobody_in_the_betting_business
+  have kept := poker_night_was_not_an_illegal_gaming_operation n no_money no_bank no_cut no_fee
+    same_odds nobody_in_the_betting_business
   simp [independentOfTheFacts, breaksLawsClause, strictNuisance, lenientNuisance,
     soundInQuietHours, complained, inQuietHours, not_silent, starts_at_eleven, no_complaint,
     nobody_endangered, nothing_damaged, nobody_attacked, kept, no_other_law_broken]

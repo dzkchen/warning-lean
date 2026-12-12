@@ -26,7 +26,7 @@ def keptAPet (n : Night) : Prop := n.pets = true
 /-- 11.7 Food and cafeteria dishes, p. 15: "Bringing cafeteria dishes onto the residences floors is
   not permitted and will result in sanctions. Inappropriate or disruptive behaviour in a University
   of Waterloo cafeteria or residence dining room is not permitted and may result in disciplinary
-  action." We leave "inappropriate or disruptive" open as disruptive, and the result holds for every
+  action." We leave "Inappropriate or disruptive" open as disruptive, and the result holds for every
   reading of it. -/
 def breaksFoodRules (disruptive : Night → Prop) (n : Night) : Prop :=
   n.cafeteriaDishes = true ∨ (n.place = .diningRoom ∧ disruptive n)

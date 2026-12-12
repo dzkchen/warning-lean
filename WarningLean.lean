@@ -3,6 +3,7 @@ import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse
 import WarningLean.Index
+import WarningLean.Structure
 
 /-!
 # warning-lean

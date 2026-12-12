@@ -5,6 +5,8 @@ import WarningLean.CommercialUse
 import WarningLean.NoiseBylaw
 import WarningLean.Noise
 import WarningLean.Nuisance
+import WarningLean.Index
+import WarningLean.Structure
 
 /-!
 # warning-lean

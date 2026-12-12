@@ -1,5 +1,6 @@
 import WarningLean.Contract
 import WarningLean.Incident
+import WarningLean.CriminalCode
 
 /-!
 # warning-lean

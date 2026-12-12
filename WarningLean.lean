@@ -17,6 +17,7 @@ import WarningLean.Sections.Section11
 import WarningLean.Sections.Section12
 import WarningLean.Sections.Section13
 import WarningLean.Sections.Section15
+import WarningLean.Tally
 
 /-!
 # warning-lean

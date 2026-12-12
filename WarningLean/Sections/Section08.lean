@@ -18,6 +18,26 @@ def damagedTheArea (n : Night) : Prop := n.damage = true
 def unreportedMold (reported : Night → Prop) (n : Night) : Prop :=
   n.moldSeen = true ∧ ¬ reported n
 
+def addedFurnitureToARoom (added : Night → Prop) (n : Night) : Prop :=
+  n.place.residenceRoom n.repurposed = true ∧ added n
+
+def tookFurnitureFromARoom (n : Night) : Prop := n.furnitureTakenFromARoom = true
+
+def brokeAMoistureDuty (duty : Night → Prop) (n : Night) : Prop :=
+  n.place.residenceRoom n.repurposed = true ∧ ¬ duty n
+
+theorem no_room_furniture_was_added_or_taken (n : Night) (added : Night → Prop)
+    (in_the_lounge : n.place = .floorLounge) (ordinary_lounge : n.repurposed = false)
+    (room_furniture_stayed : n.furnitureTakenFromARoom = false) :
+    ¬ addedFurnitureToARoom added n ∧ ¬ tookFurnitureFromARoom n := by
+  simp [addedFurnitureToARoom, tookFurnitureFromARoom, in_the_lounge, ordinary_lounge,
+    room_furniture_stayed, Space.residenceRoom]
+
+theorem moisture_duties_stop_at_the_bedroom_door (n : Night) (duty : Night → Prop)
+    (in_the_lounge : n.place = .floorLounge) (ordinary_lounge : n.repurposed = false) :
+    ¬ brokeAMoistureDuty duty n := by
+  simp [brokeAMoistureDuty, in_the_lounge, ordinary_lounge, Space.residenceRoom]
+
 theorem the_lounge_furniture_stayed_put (n : Night)
     (furniture_stayed_in_the_lounge : n.furnitureMoved = false) : ¬ movedCommunityFurniture n := by
   simp [movedCommunityFurniture, furniture_stayed_in_the_lounge]
@@ -44,3 +64,13 @@ example : movedCommunityFurniture { night with furnitureMoved := true } ∧
     damagedTheArea { night with damage := true } ∧
     unreportedMold (fun _ => False) { night with moldSeen := true } :=
   ⟨rfl, rfl, rfl, rfl, fun h => h⟩
+
+example : (∀ added, ¬ addedFurnitureToARoom added night ∧ ¬ tookFurnitureFromARoom night) ∧
+    ∀ duty, ¬ brokeAMoistureDuty duty night :=
+  ⟨fun added => no_room_furniture_was_added_or_taken night added rfl rfl rfl,
+    fun duty => moisture_duties_stop_at_the_bedroom_door night duty rfl rfl⟩
+
+example : addedFurnitureToARoom (fun _ => True) { night with place := .bedroom } ∧
+    tookFurnitureFromARoom { night with furnitureTakenFromARoom := true } ∧
+    brokeAMoistureDuty (fun _ => False) { night with place := .bedroom } :=
+  ⟨⟨rfl, trivial⟩, rfl, rfl, fun h => h⟩

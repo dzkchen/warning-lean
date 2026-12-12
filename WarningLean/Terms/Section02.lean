@@ -65,7 +65,7 @@ theorem coop_contracts_are_the_one_term_contracts_of_2_1 :
     [Term.fall, .winter, .spring].all (fun t =>
       !mayApplyForACoopContract t || contractTerms t == [[t]]) = true := by decide
 
-/-- 2.4 Winter and spring breaks, p. 2: "All undergraduate residences are closed during the
+/-- 2.4 Winter and spring breaks, pp. 2-3: "All undergraduate residences are closed during the
   University of Waterloo’s winter holiday period and between the winter and spring terms; beginning
   at 10:00 a.m. the day after the last fall or winter exam and ending the day before winter or spring
   classes start." -/

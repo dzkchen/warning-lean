@@ -119,7 +119,7 @@ theorem every_ground_to_cancel_is_a_ground_to_terminate (breachedContract breach
 example : mayTerminate True False False false anEligibleApplicant :=
   (every_ground_to_cancel_is_a_ground_to_terminate False True False false _ (Or.inr trivial)).1
 
-/-- 4.6 Exceptional circumstances, pp. 6-7: "You will remain responsible for the administrative fee
+/-- 4.6 Exceptional circumstances, p. 7: "You will remain responsible for the administrative fee
   should an appeal be approved." -/
 def feeAfterAnExceptionalAppeal (approved : Bool) (fee : Money) : Money :=
   if approved then refundAdministrationFee else fee

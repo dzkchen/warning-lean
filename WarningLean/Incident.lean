@@ -65,6 +65,9 @@ structure Assumed where
   diseasePolicyBroken : Bool
   maskingRequired : Bool
   guestUnaccompanied : Bool
+  keysLeftOut : Bool
+  hazardSeen : Bool
+  furnitureTakenFromARoom : Bool
   deriving Repr
 
 structure Night extends Setting, Stakes, Sound, Conduct, Assumed
@@ -131,6 +134,9 @@ def nothingElseHappened : Assumed where
   diseasePolicyBroken := false
   maskingRequired := false
   guestUnaccompanied := false
+  keysLeftOut := false
+  hazardSeen := false
+  furnitureTakenFromARoom := false
 
 def night : Night where
   toSetting := anOrdinaryLounge

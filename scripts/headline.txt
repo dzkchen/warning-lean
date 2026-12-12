@@ -1,0 +1,6 @@
+lounge_is_not_a_residence_room
+poker_night_is_not_a_business
+poker_night_was_not_a_gaming_house
+private_bets_are_exempt
+poker_night_was_not_an_illegal_gaming_operation
+commercial_use_clause_is_kept

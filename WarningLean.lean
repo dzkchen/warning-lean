@@ -9,6 +9,8 @@ import WarningLean.Index
 import WarningLean.Structure
 import WarningLean.Sections.Section02
 import WarningLean.Sections.Section05
+import WarningLean.Sections.Section07
+import WarningLean.Sections.Section08
 
 /-!
 # warning-lean

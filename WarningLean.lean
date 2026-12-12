@@ -1,3 +1,5 @@
+import WarningLean.Contract
+
 /-!
 # warning-lean
 

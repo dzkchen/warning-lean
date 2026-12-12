@@ -2,6 +2,9 @@ import WarningLean.Contract
 import WarningLean.Incident
 import WarningLean.CriminalCode
 import WarningLean.CommercialUse
+import WarningLean.NoiseBylaw
+import WarningLean.Noise
+import WarningLean.Nuisance
 
 /-!
 # warning-lean

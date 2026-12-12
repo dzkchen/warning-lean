@@ -29,6 +29,16 @@ theorem devices_were_secure (n : Night) (devices_secured : n.devicesSecured = tr
     ¬ leftADeviceInsecure n := by
   simp [leftADeviceInsecure, devices_secured]
 
+inductive NetworkDuty where
+  | copyrightAndPatents | intendedPurposes | virusProtection | changingItPolicies
+  deriving DecidableEq, Repr
+
+def brokeANetworkDuty (broken : NetworkDuty → Night → Prop) (n : Night) : Prop := ∃ d, broken d n
+
+theorem every_network_duty_was_kept (n : Night) (broken : NetworkDuty → Night → Prop)
+    (no_network_duty_broken : ∀ d, ¬ broken d n) : ¬ brokeANetworkDuty broken n :=
+  fun ⟨d, h⟩ => no_network_duty_broken d h
+
 example : (∀ usedLine, ¬ misusesNetwork (fun _ => False) (fun _ => False) usedLine night) ∧
     ¬ leftADeviceInsecure night :=
   ⟨fun usedLine => the_network_was_not_misused night _ _ usedLine rfl rfl rfl rfl rfl rfl
@@ -38,3 +48,7 @@ example : misusesNetwork (fun _ => False) (fun _ => False) true { night with cut
     misusesNetwork (fun _ => True) (fun _ => False) true night ∧
     leftADeviceInsecure { night with devicesSecured := false } := by
   simp [misusesNetwork, forGain, leftADeviceInsecure]
+
+example : ¬ brokeANetworkDuty (fun _ _ => False) night ∧
+    brokeANetworkDuty (fun d _ => d = .virusProtection) night :=
+  ⟨every_network_duty_was_kept night _ (fun _ h => h), ⟨.virusProtection, rfl⟩⟩

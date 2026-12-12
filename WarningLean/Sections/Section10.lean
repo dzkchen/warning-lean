@@ -19,9 +19,35 @@ theorem nobody_brought_bedbugs_to_the_lounge (n : Night) (no_bedbugs : n.bedbugs
     ¬ broughtBedbugsToTheLounge n := by
   simp [broughtBedbugsToTheLounge, no_bedbugs]
 
+def leftASharedSpaceUnwelcoming (n : Night) : Prop :=
+  n.place.commonArea = true ∧ (n.leftMessy = true ∨ n.damage = true)
+
+inductive PestDuty where
+  | reportSuspectedBedbugs | reportHouseholdPests | reportSeriousPests | joinTheTreatment
+  deriving DecidableEq, Repr
+
+def brokeAPestDuty (broken : PestDuty → Night → Prop) (n : Night) : Prop := ∃ d, broken d n
+
+theorem the_lounge_was_kept_sanitary_and_nothing_was_billed (n : Night)
+    (lounge_left_as_found : n.leftMessy = false) (nothing_damaged : n.damage = false) :
+    ¬ leftASharedSpaceUnwelcoming n := by
+  simp [leftASharedSpaceUnwelcoming, lounge_left_as_found, nothing_damaged]
+
+theorem every_pest_duty_was_kept (n : Night) (broken : PestDuty → Night → Prop)
+    (no_pest_duty_broken : ∀ d, ¬ broken d n) : ¬ brokeAPestDuty broken n :=
+  fun ⟨d, h⟩ => no_pest_duty_broken d h
+
 example : ¬ leftACommonAreaMessy night ∧ ¬ broughtBedbugsToTheLounge night :=
   ⟨the_lounge_was_left_as_found night rfl, nobody_brought_bedbugs_to_the_lounge night rfl⟩
 
 example : leftACommonAreaMessy { night with leftMessy := true } ∧
     broughtBedbugsToTheLounge { night with bedbugs := true } :=
   ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩⟩
+
+example : ¬ leftASharedSpaceUnwelcoming night ∧ ¬ brokeAPestDuty (fun _ _ => False) night :=
+  ⟨the_lounge_was_kept_sanitary_and_nothing_was_billed night rfl rfl,
+    every_pest_duty_was_kept night _ (fun _ h => h)⟩
+
+example : leftASharedSpaceUnwelcoming { night with damage := true } ∧
+    brokeAPestDuty (fun d _ => d = .reportHouseholdPests) night :=
+  ⟨⟨rfl, Or.inr rfl⟩, ⟨_, rfl⟩⟩

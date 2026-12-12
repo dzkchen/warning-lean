@@ -1,0 +1,6 @@
+name = "WarningLean"
+version = "0.1.0"
+defaultTargets = ["WarningLean"]
+
+[[lean_lib]]
+name = "WarningLean"

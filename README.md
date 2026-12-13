@@ -20,7 +20,7 @@ The text does not decide the noise clause. If any sound during quiet hours break
 
 Of the 39 clauses we classify as restricting conduct, the night kept 34, and 5 are independent of the facts (`conduct_clauses_split_34_kept_5_independent`). The five are 2.7 (abide by all laws, the noise bylaw included), 5.3 (read literally, two people share a lounge), 11.1, 11.8 and 12.12 (whether any gathering counts as a party). Clauses 12.13 and 12.14 repeat the duty in 2.7, and we count it once.
 
-We formalize the other 76 clauses too (`every_heading_is_formalized`). Lean checks that their dates run in order, no refund exceeds the fee less $500, and ten working days never end before ten calendar days.
+We formalize the other 76 clauses too (`every_heading_is_formalized`). Lean checks, for example, that the building closes ten hours after the contract ends, that no refund exceeds the fee less $500, and that ten working days never end before ten calendar days.
 
 Lean finds seven irregularities in the document (`the_document_has_seven_irregularities`): 2.0 is used twice, 15.1.1 and 15.1 are skipped, and 6.5 and 12.8 cite themselves, among others. Every numbered cross-reference resolves.
 
@@ -39,7 +39,11 @@ Everything else is assumed innocent (`nothingElseHappened` in `Incident.lean`), 
 
 ## Build
 
+`lean-toolchain` pins Lean 4.36.0, and there are no dependencies.
+
 `lake build` prints the axioms used in `Verdict.lean` (`propext`, `Quot.sound`, `Classical.choice`) and ends with `Build completed successfully`.
+
+`scripts/audit.sh` fails on any `sorry`, any `axiom` declaration, or any clause that names no theorem.
 
 ## Limits
 

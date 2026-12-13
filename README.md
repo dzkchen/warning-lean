@@ -39,7 +39,10 @@ Everything else is assumed innocent (`nothingElseHappened` in `Incident.lean`), 
 
 ## Build
 
+`lean-toolchain` pins Lean 4.36.0, and there are no dependencies.
+
 `lake build` prints the axioms used in `Verdict.lean` (`propext`, `Quot.sound`, `Classical.choice`) and ends with `Build completed successfully`.
+
 `scripts/audit.sh` fails on any `sorry`, any `axiom` declaration, or any clause that names no theorem.
 
 ## Limits
